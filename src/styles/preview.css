@@ -98,12 +98,12 @@
 
 .preview-btn-secondary {
   background: transparent;
-  color: var(--dd-primary);
-  border-color: var(--dd-primary);
+  color: var(--dd-secondary);
+  border-color: var(--dd-secondary);
 }
 
 .preview-btn-secondary:hover {
-  background: var(--dd-primary);
+  background: var(--dd-secondary-dark);
   color: white;
 }
 
@@ -116,6 +116,23 @@
 .preview-btn-ghost:hover {
   background: var(--dd-surface);
   color: var(--dd-text);
+}
+
+.preview-link-accent {
+  color: var(--dd-accent);
+  text-decoration: none;
+  font-weight: 600;
+  cursor: default;
+  transition: opacity 0.15s ease;
+}
+
+.preview-link-accent:hover {
+  opacity: 0.8;
+}
+
+.preview-badge-accent {
+  background: color-mix(in srgb, var(--dd-accent) 15%, transparent);
+  color: var(--dd-accent);
 }
 
 /* Cards */
