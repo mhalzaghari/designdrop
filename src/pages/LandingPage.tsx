@@ -20,7 +20,7 @@ function Nav() {
 
 function Hero() {
   return (
-    <section className="w-full max-w-3xl mx-auto px-6 pt-20 pb-16 md:pt-32 md:pb-24 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+    <section className="w-full max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-32 md:pb-24 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <h1
         className="text-4xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-gray-900 mb-6"
         style={{ fontFamily: "'Instrument Serif', serif" }}
@@ -29,7 +29,7 @@ function Hero() {
         <br />
         <span style={{ color: accent }}>You design how it feels.</span>
       </h1>
-      <p className="text-lg md:text-xl text-gray-500 max-w-xl mx-auto mb-10 leading-relaxed">
+      <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed">
         Create a complete design system in minutes. Export it as a single file your AI coding assistant actually understands.
       </p>
       <Link
@@ -45,7 +45,7 @@ function Hero() {
 
 function Problem() {
   return (
-    <section className="w-full max-w-2xl mx-auto px-6 py-16 md:py-24 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+    <section className="w-full max-w-4xl mx-auto px-6 py-16 md:py-24 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <p className="text-base md:text-lg text-gray-500 leading-relaxed">
         Every AI-generated website looks the same. The same rounded cards. The same purple gradients. The same placeholder copy. That's because AI doesn't know your taste. You have to tell it. DesignDrop gives you a fast, visual way to define your aesthetic and hand it off in a format AI can use.
       </p>
@@ -73,7 +73,7 @@ const steps = [
 
 function HowItWorks() {
   return (
-    <section className="w-full max-w-4xl mx-auto px-6 py-16 md:py-24" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+    <section className="w-full max-w-6xl mx-auto px-6 py-16 md:py-24" style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <h2
         className="text-3xl md:text-4xl tracking-tight text-gray-900 text-center mb-16"
         style={{ fontFamily: "'Instrument Serif', serif" }}
@@ -100,7 +100,7 @@ function HowItWorks() {
 
 function FinalCTA() {
   return (
-    <section className="w-full max-w-3xl mx-auto px-6 py-20 md:py-28 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+    <section className="w-full max-w-6xl mx-auto px-6 py-20 md:py-28 text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <h2
         className="text-3xl md:text-5xl tracking-tight text-gray-900 mb-8"
         style={{ fontFamily: "'Instrument Serif', serif" }}
@@ -121,7 +121,7 @@ function FinalCTA() {
 function Footer() {
   return (
     <footer className="w-full px-6 md:px-12 py-8 border-t border-gray-100" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-      <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
         <span className="text-sm font-semibold text-gray-900" style={{ fontFamily: "'Instrument Serif', serif" }}>
           DesignDrop
         </span>
@@ -135,7 +135,7 @@ function Footer() {
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen w-full flex flex-col bg-white">
       <Nav />
       <main className="flex-1">
         <Hero />
