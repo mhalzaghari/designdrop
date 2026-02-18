@@ -1,17 +1,28 @@
 import { PreviewFrame } from '../preview/PreviewFrame';
+import { ComponentLibrary } from '../preview/ComponentLibrary';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
 export function PreviewPanel() {
   return (
-    <div className="bg-gray-50 border-t border-gray-200/60">
-      <div className="max-w-3xl mx-auto px-6 py-8">
-        <div className="mb-6">
-          <h2 className="text-[15px] font-semibold text-gray-900">Live Preview</h2>
-          <p className="text-sm text-gray-400">Updates as you make changes above</p>
-        </div>
-        <div className="rounded-2xl overflow-hidden shadow-lg ring-1 ring-black/5">
-          <PreviewFrame />
+    <Tabs defaultValue="app" className="flex-1 overflow-y-auto bg-gray-50">
+      {/* Mode toggle */}
+      <div className="sticky top-0 z-10 bg-gray-50 px-6 pt-4 pb-2">
+        <TabsList>
+          <TabsTrigger value="app">App Preview</TabsTrigger>
+          <TabsTrigger value="components">Components</TabsTrigger>
+        </TabsList>
+      </div>
+
+      <div className="px-6 pb-6">
+        <div className="rounded-xl overflow-hidden shadow-lg ring-1 ring-black/5">
+          <TabsContent value="app" className="mt-0">
+            <PreviewFrame />
+          </TabsContent>
+          <TabsContent value="components" className="mt-0">
+            <ComponentLibrary />
+          </TabsContent>
         </div>
       </div>
-    </div>
+    </Tabs>
   );
 }

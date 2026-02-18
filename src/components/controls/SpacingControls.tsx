@@ -1,5 +1,6 @@
 import { useDesignStore } from '../../store/design-store';
 import type { SpacingDensity } from '../../store/types';
+import { Button } from '@/components/ui/button';
 
 const densityOptions: { value: SpacingDensity; label: string }[] = [
   { value: 'tight', label: 'Tight' },
@@ -12,21 +13,19 @@ export function SpacingControls() {
   const updateSpacing = useDesignStore((s) => s.updateSpacing);
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1">
       {densityOptions.map((opt) => {
         const active = density === opt.value;
         return (
-          <button
+          <Button
             key={opt.value}
+            variant={active ? 'secondary' : 'ghost'}
+            size="sm"
+            className={`w-full justify-center ${active ? 'bg-blue-50 text-blue-700 hover:bg-blue-50' : ''}`}
             onClick={() => updateSpacing(opt.value)}
-            className={`w-full rounded-xl py-2.5 text-[13px] font-medium text-center transition-all duration-150 ${
-              active
-                ? 'bg-blue-50 text-blue-700 ring-2 ring-blue-500/30'
-                : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
-            }`}
           >
             {opt.label}
-          </button>
+          </Button>
         );
       })}
     </div>

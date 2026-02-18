@@ -1,33 +1,33 @@
 import { useDesignStore } from '../../store/design-store';
-import { templates } from '../../data/templates';
+import { vibes } from '../../data/vibes';
 
-export function TemplateSelector() {
-  const templateId = useDesignStore((s) => s.system.templateId);
-  const selectTemplate = useDesignStore((s) => s.selectTemplate);
+export function VibeSelector() {
+  const vibeId = useDesignStore((s) => s.system.vibeId);
+  const selectVibe = useDesignStore((s) => s.selectVibe);
 
   return (
-    <div className="grid grid-cols-1 gap-1.5">
-      {templates.map((t) => {
-        const active = templateId === t.id;
+    <div className="grid grid-cols-1 gap-1">
+      {vibes.map((v) => {
+        const active = vibeId === v.id;
         return (
           <button
-            key={t.id}
-            onClick={() => selectTemplate(t.id)}
-            className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-left transition-all duration-150 ${
+            key={v.id}
+            onClick={() => selectVibe(v.id)}
+            className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-left transition-all duration-150 ${
               active
                 ? 'bg-blue-50 ring-2 ring-blue-500/40'
                 : 'hover:bg-gray-50'
             }`}
           >
-            <span className="text-lg">{t.emoji}</span>
+            <span className="text-base">{v.emoji}</span>
             <div className="min-w-0 flex-1">
-              <div className={`text-[13px] font-semibold ${active ? 'text-blue-700' : 'text-gray-800'}`}>
-                {t.name}
+              <div className={`text-[12px] font-semibold ${active ? 'text-blue-700' : 'text-gray-800'}`}>
+                {v.name}
               </div>
-              <div className="text-[11px] text-gray-400 leading-snug truncate">{t.description}</div>
+              <div className="text-[10px] text-gray-400 leading-snug truncate">{v.description}</div>
             </div>
             {active && (
-              <svg className="w-4 h-4 text-blue-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
             )}

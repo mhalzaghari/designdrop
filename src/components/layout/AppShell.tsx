@@ -3,7 +3,7 @@ import { PreviewPanel } from './PreviewPanel';
 
 export function AppShell() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="h-screen flex overflow-hidden bg-gray-50">
       <Sidebar />
       <PreviewPanel />
     </div>

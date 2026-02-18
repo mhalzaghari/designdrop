@@ -9,8 +9,8 @@ export function PreviewCards() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
         {/* Feature card */}
         <div className="preview-card">
-          <div className="preview-h4" style={{ marginBottom: '6px' }}>Dashboard</div>
-          <p className="preview-small" style={{ marginBottom: '14px' }}>
+          <div className="preview-h4" style={{ marginBottom: '4px' }}>Dashboard</div>
+          <p className="preview-small" style={{ marginBottom: '10px' }}>
             Track your key metrics in one place.
           </p>
           <button className="preview-btn preview-btn-primary" style={{ width: '100%' }}>
@@ -21,7 +21,7 @@ export function PreviewCards() {
         {/* Stats card */}
         <div className="preview-card">
           <p className="preview-small" style={{ marginBottom: '2px' }}>Revenue</p>
-          <div className="preview-h3" style={{ marginBottom: '6px' }}>$48,352</div>
+          <div className="preview-h3" style={{ marginBottom: '4px' }}>$48,352</div>
           <span className="preview-badge preview-badge-success">+12.5%</span>
         </div>
       </div>

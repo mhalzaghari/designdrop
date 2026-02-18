@@ -1,6 +1,8 @@
 import { useDesignStore } from '../../store/design-store';
 import { fontPairings } from '../../data/font-pairings';
 import { typeScaleRatios } from '../../data/defaults';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Slider } from '@/components/ui/slider';
 
 export function TypographyControls() {
   const typography = useDesignStore((s) => s.system.typography);
@@ -11,14 +13,14 @@ export function TypographyControls() {
   );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Font pairing */}
       <div>
-        <label className="text-[11px] font-semibold text-gray-500 mb-1.5 block">Font Pairing</label>
-        <select
+        <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Font Pairing</label>
+        <Select
           value={currentPairing?.id || 'custom'}
-          onChange={(e) => {
-            const pairing = fontPairings.find((p) => p.id === e.target.value);
+          onValueChange={(val) => {
+            const pairing = fontPairings.find((p) => p.id === val);
             if (pairing) {
               updateTypography({
                 headingFont: pairing.heading,
@@ -27,86 +29,83 @@ export function TypographyControls() {
               });
             }
           }}
-          className="w-full text-[13px] border border-gray-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-all"
         >
-          {fontPairings.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.label}
-            </option>
-          ))}
-          {!currentPairing && <option value="custom">Custom</option>}
-        </select>
+          <SelectTrigger className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {fontPairings.map((p) => (
+              <SelectItem key={p.id} value={p.id}>
+                {p.label}
+              </SelectItem>
+            ))}
+            {!currentPairing && <SelectItem value="custom">Custom</SelectItem>}
+          </SelectContent>
+        </Select>
       </div>
 
       {/* Base size */}
       <div>
-        <div className="flex items-center justify-between mb-1.5">
-          <label className="text-[11px] font-semibold text-gray-500">Base Size</label>
-          <span className="text-[11px] font-mono text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
-            {typography.baseSize}px
-          </span>
+        <div className="flex items-center justify-between mb-2">
+          <label className="text-xs font-medium text-muted-foreground">Base Size</label>
+          <span className="text-xs font-mono bg-accent text-accent-foreground px-1.5 py-0.5 rounded-md">{typography.baseSize}px</span>
         </div>
-        <input
-          type="range"
+        <Slider
           min={12}
           max={22}
-          value={typography.baseSize}
-          onChange={(e) => updateTypography({ baseSize: Number(e.target.value) })}
-          className="w-full accent-blue-500 h-1.5"
+          step={1}
+          value={[typography.baseSize]}
+          onValueChange={([val]) => updateTypography({ baseSize: val })}
         />
       </div>
 
       {/* Scale ratio */}
       <div>
-        <label className="text-[11px] font-semibold text-gray-500 mb-1.5 block">Type Scale</label>
-        <select
-          value={typography.scaleRatio}
-          onChange={(e) => updateTypography({ scaleRatio: Number(e.target.value) })}
-          className="w-full text-[13px] border border-gray-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-all"
+        <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Type Scale</label>
+        <Select
+          value={String(typography.scaleRatio)}
+          onValueChange={(val) => updateTypography({ scaleRatio: Number(val) })}
         >
-          {typeScaleRatios.map((r) => (
-            <option key={r.value} value={r.value}>
-              {r.label}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {typeScaleRatios.map((r) => (
+              <SelectItem key={r.value} value={String(r.value)}>
+                {r.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       {/* Heading weight */}
       <div>
-        <div className="flex items-center justify-between mb-1.5">
-          <label className="text-[11px] font-semibold text-gray-500">Heading Weight</label>
-          <span className="text-[11px] font-mono text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
-            {typography.headingWeight}
-          </span>
+        <div className="flex items-center justify-between mb-2">
+          <label className="text-xs font-medium text-muted-foreground">Heading Weight</label>
+          <span className="text-xs font-mono bg-accent text-accent-foreground px-1.5 py-0.5 rounded-md">{typography.headingWeight}</span>
         </div>
-        <input
-          type="range"
+        <Slider
           min={400}
           max={900}
           step={100}
-          value={typography.headingWeight}
-          onChange={(e) => updateTypography({ headingWeight: Number(e.target.value) })}
-          className="w-full accent-blue-500 h-1.5"
+          value={[typography.headingWeight]}
+          onValueChange={([val]) => updateTypography({ headingWeight: val })}
         />
       </div>
 
       {/* Line height */}
       <div>
-        <div className="flex items-center justify-between mb-1.5">
-          <label className="text-[11px] font-semibold text-gray-500">Line Height</label>
-          <span className="text-[11px] font-mono text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
-            {typography.lineHeight}
-          </span>
+        <div className="flex items-center justify-between mb-2">
+          <label className="text-xs font-medium text-muted-foreground">Line Height</label>
+          <span className="text-xs font-mono bg-accent text-accent-foreground px-1.5 py-0.5 rounded-md">{typography.lineHeight}</span>
         </div>
-        <input
-          type="range"
+        <Slider
           min={1.2}
           max={2.0}
           step={0.1}
-          value={typography.lineHeight}
-          onChange={(e) => updateTypography({ lineHeight: Number(e.target.value) })}
-          className="w-full accent-blue-500 h-1.5"
+          value={[typography.lineHeight]}
+          onValueChange={([val]) => updateTypography({ lineHeight: Number(val.toFixed(1)) })}
         />
       </div>
     </div>

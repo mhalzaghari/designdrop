@@ -1,5 +1,6 @@
 import { useDesignStore } from '../../store/design-store';
 import type { BorderRadiusPreset } from '../../store/types';
+import { Button } from '@/components/ui/button';
 
 const borderOptions: { value: BorderRadiusPreset; label: string; radius: string }[] = [
   { value: 'sharp', label: 'Sharp', radius: '0px' },
@@ -17,23 +18,19 @@ export function BorderControls() {
       {borderOptions.map((opt) => {
         const active = radiusPreset === opt.value;
         return (
-          <button
+          <Button
             key={opt.value}
+            variant={active ? 'secondary' : 'ghost'}
+            size="sm"
+            className={`justify-start gap-2 ${active ? 'bg-blue-50 text-blue-700 hover:bg-blue-50' : ''}`}
             onClick={() => updateBorders(opt.value)}
-            className={`flex items-center gap-2 rounded-xl px-3 py-2.5 transition-all duration-150 ${
-              active
-                ? 'bg-blue-50 ring-2 ring-blue-500/30'
-                : 'bg-gray-50 hover:bg-gray-100'
-            }`}
           >
             <div
-              className={`w-5 h-5 flex-shrink-0 ${active ? 'bg-blue-300' : 'bg-gray-300'}`}
+              className={`w-3.5 h-3.5 flex-shrink-0 ${active ? 'bg-blue-400' : 'bg-muted-foreground/30'}`}
               style={{ borderRadius: opt.radius }}
             />
-            <span className={`text-[12px] font-medium ${active ? 'text-blue-700' : 'text-gray-500'}`}>
-              {opt.label}
-            </span>
-          </button>
+            {opt.label}
+          </Button>
         );
       })}
     </div>

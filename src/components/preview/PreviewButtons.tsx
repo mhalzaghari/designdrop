@@ -6,7 +6,7 @@ export function PreviewButtons() {
   return (
     <div className="preview-section">
       <div className="preview-section-title">Buttons</div>
-      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+      <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
         <button className="preview-btn preview-btn-primary">
           {toneVoice.examples.buttonText}
         </button>
@@ -18,7 +18,7 @@ export function PreviewButtons() {
         </button>
       </div>
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '16px' }}>
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '18px' }}>
         <span className="preview-badge preview-badge-success">Active</span>
         <span className="preview-badge preview-badge-warning">Pending</span>
         <span className="preview-badge preview-badge-error">Failed</span>

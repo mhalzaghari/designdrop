@@ -6,10 +6,10 @@ export function ThemeSelector() {
   const applyTheme = useDesignStore((s) => s.applyTheme);
 
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap gap-1">
       <button
         onClick={() => applyTheme(null)}
-        className={`rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-150 ${
+        className={`rounded-full px-2.5 py-1 text-[10px] font-medium transition-all duration-150 ${
           themeId === null
             ? 'bg-gray-900 text-white shadow-sm'
             : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
@@ -21,7 +21,7 @@ export function ThemeSelector() {
         <button
           key={t.id}
           onClick={() => applyTheme(t.id)}
-          className={`rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-150 ${
+          className={`rounded-full px-2.5 py-1 text-[10px] font-medium transition-all duration-150 ${
             themeId === t.id
               ? 'bg-gray-900 text-white shadow-sm'
               : 'bg-gray-100 text-gray-500 hover:bg-gray-200'

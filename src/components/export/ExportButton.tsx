@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useDesignStore } from '../../store/design-store';
 import { generateDesignMarkdown, downloadMarkdown } from '../../lib/generate-markdown';
 import { ExportPreview } from './ExportPreview';
+import { Button } from '@/components/ui/button';
+import { Check } from 'lucide-react';
 
 export function ExportButton() {
   const system = useDesignStore((s) => s.system);
@@ -22,40 +24,30 @@ export function ExportButton() {
 
   return (
     <>
-      <div className="space-y-2.5">
-        <button
-          onClick={handleDownload}
-          className="w-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-[13px] font-semibold rounded-xl px-4 py-3 hover:from-blue-700 hover:to-violet-700 transition-all shadow-sm active:scale-[0.98]"
-        >
+      <div className="space-y-2">
+        <Button className="w-full" onClick={handleDownload}>
           Download design.md
-        </button>
+        </Button>
         <div className="flex gap-2">
-          <button
-            onClick={() => setShowPreview(true)}
-            className="flex-1 bg-gray-100 text-gray-600 text-[11px] font-medium rounded-lg px-3 py-2 hover:bg-gray-200 transition-colors"
-          >
+          <Button variant="outline" className="flex-1" onClick={() => setShowPreview(true)}>
             Preview
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="outline"
+            className={`flex-1 ${showCopied ? 'border-green-200 bg-green-50 text-green-700 hover:bg-green-50 hover:text-green-700' : ''}`}
             onClick={handleCopy}
-            className={`flex-1 text-[11px] font-medium rounded-lg px-3 py-2 transition-all ${
-              showCopied
-                ? 'bg-green-50 text-green-600'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
           >
-            {showCopied ? 'Copied!' : 'Copy'}
-          </button>
+            {showCopied ? <><Check className="size-3.5" /> Copied!</> : 'Copy'}
+          </Button>
         </div>
       </div>
 
-      {showPreview && (
-        <ExportPreview
-          markdown={markdown}
-          onClose={() => setShowPreview(false)}
-          onDownload={handleDownload}
-        />
-      )}
+      <ExportPreview
+        markdown={markdown}
+        open={showPreview}
+        onOpenChange={setShowPreview}
+        onDownload={handleDownload}
+      />
     </>
   );
 }

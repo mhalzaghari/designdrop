@@ -1,5 +1,6 @@
 import { useDesignStore } from '../../store/design-store';
 import type { ShadowIntensity } from '../../store/types';
+import { Button } from '@/components/ui/button';
 
 const shadowOptions: { value: ShadowIntensity; label: string }[] = [
   { value: 'none', label: 'None' },
@@ -17,17 +18,15 @@ export function ShadowControls() {
       {shadowOptions.map((opt) => {
         const active = intensity === opt.value;
         return (
-          <button
+          <Button
             key={opt.value}
+            variant={active ? 'secondary' : 'ghost'}
+            size="sm"
+            className={`justify-center ${active ? 'bg-blue-50 text-blue-700 hover:bg-blue-50' : ''}`}
             onClick={() => updateShadows(opt.value)}
-            className={`rounded-xl py-2.5 text-[13px] font-medium text-center transition-all duration-150 ${
-              active
-                ? 'bg-blue-50 text-blue-700 ring-2 ring-blue-500/30'
-                : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
-            }`}
           >
             {opt.label}
-          </button>
+          </Button>
         );
       })}
     </div>

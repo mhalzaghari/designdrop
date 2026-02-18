@@ -77,6 +77,20 @@ export const fontPairings: FontPairing[] = [
     body: 'IBM Plex Sans',
     mono: 'IBM Plex Mono',
   },
+  {
+    id: 'raleway-nunito',
+    label: 'Raleway + Nunito',
+    heading: 'Raleway',
+    body: 'Nunito',
+    mono: 'Fira Code',
+  },
+  {
+    id: 'manrope',
+    label: 'Manrope + Manrope',
+    heading: 'Manrope',
+    body: 'Manrope',
+    mono: 'JetBrains Mono',
+  },
 ];
 
 export function getAllFontFamilies(): string[] {

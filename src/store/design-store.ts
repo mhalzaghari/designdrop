@@ -8,18 +8,28 @@ import type {
   ShadowIntensity,
   ToneVoice,
 } from './types';
-import { templates } from '../data/templates';
+import { vibes } from '../data/vibes';
 import { themes } from '../data/themes';
 import { spacingPresets, borderPresets, shadowPresets } from '../data/defaults';
 import { deepMerge } from '../lib/deep-merge';
 
-const defaultTemplate = templates[0];
+const defaultVibe = vibes[0];
+
+type AppStep = 'vibe' | 'fonts' | 'typography' | 'colors' | 'spacing' | 'borders' | 'shadows' | 'wizard' | 'editor';
 
 interface DesignStore {
   system: DesignSystem;
 
-  // Template & theme
-  selectTemplate: (templateId: string) => void;
+  // Navigation state
+  currentStep: AppStep;
+  wizardStep: number;
+  setStep: (step: AppStep) => void;
+  setWizardStep: (step: number) => void;
+  nextWizardStep: () => void;
+  previousWizardStep: () => void;
+
+  // Vibe & theme
+  selectVibe: (vibeId: string) => void;
   applyTheme: (themeId: string | null) => void;
 
   // Granular updates
@@ -37,14 +47,24 @@ interface DesignStore {
 }
 
 export const useDesignStore = create<DesignStore>((set, get) => ({
-  system: { ...defaultTemplate.tokens },
+  system: { ...defaultVibe.tokens },
+  currentStep: 'vibe' as AppStep,
+  wizardStep: 1,
 
-  selectTemplate: (templateId) => {
-    const template = templates.find((t) => t.id === templateId);
-    if (!template) return;
+  setStep: (step) => set({ currentStep: step }),
+
+  setWizardStep: (step) => set({ wizardStep: step }),
+
+  nextWizardStep: () => set((state) => ({ wizardStep: Math.min(state.wizardStep + 1, 3) })),
+
+  previousWizardStep: () => set((state) => ({ wizardStep: Math.max(state.wizardStep - 1, 1) })),
+
+  selectVibe: (vibeId) => {
+    const vibe = vibes.find((v) => v.id === vibeId);
+    if (!vibe) return;
 
     const currentThemeId = get().system.themeId;
-    let newSystem = { ...template.tokens, name: get().system.name, description: get().system.description };
+    let newSystem = { ...vibe.tokens, name: get().system.name, description: get().system.description };
 
     // Re-apply current theme if one is selected
     if (currentThemeId) {
@@ -60,11 +80,11 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
 
   applyTheme: (themeId) => {
     const currentSystem = get().system;
-    const template = templates.find((t) => t.id === currentSystem.templateId);
-    if (!template) return;
+    const vibe = vibes.find((v) => v.id === currentSystem.vibeId);
+    if (!vibe) return;
 
-    // Start from the template base
-    let newSystem = { ...template.tokens, name: currentSystem.name, description: currentSystem.description };
+    // Start from the vibe base
+    let newSystem = { ...vibe.tokens, name: currentSystem.name, description: currentSystem.description };
 
     if (themeId) {
       const theme = themes.find((t) => t.id === themeId);
@@ -142,5 +162,5 @@ export const useDesignStore = create<DesignStore>((set, get) => ({
       system: { ...state.system, description },
     })),
 
-  reset: () => set({ system: { ...defaultTemplate.tokens } }),
+  reset: () => set({ system: { ...defaultVibe.tokens } }),
 }));

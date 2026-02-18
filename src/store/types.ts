@@ -77,7 +77,7 @@ export interface ToneVoice {
 export interface DesignSystem {
   name: string;
   description: string;
-  templateId: string;
+  vibeId: string;
   themeId: string | null;
   colors: ColorPalette;
   typography: TypographySystem;
@@ -87,11 +87,12 @@ export interface DesignSystem {
   toneVoice: ToneVoice;
 }
 
-export interface Template {
+export interface Vibe {
   id: string;
   name: string;
   description: string;
   emoji: string;
+  recommended?: boolean;
   tokens: DesignSystem;
 }
 
