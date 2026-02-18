@@ -6,6 +6,9 @@ export function PreviewTypography() {
   return (
     <div className="preview-section">
       {/* Hero area */}
+      <div style={{ marginBottom: '10px' }}>
+        <span className="preview-badge preview-badge-accent">✨ New Feature</span>
+      </div>
       <div className="preview-h1" style={{ marginBottom: '12px' }}>
         Build something people love
       </div>

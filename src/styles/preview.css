@@ -302,6 +302,16 @@
   font-weight: 600;
 }
 
+.preview-nav-accent-dot {
+  position: absolute;
+  top: -2px;
+  right: -8px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--dd-radius-full);
+  background: var(--dd-accent);
+}
+
 /* Textarea */
 .preview-textarea {
   font-family: var(--dd-font-body);
