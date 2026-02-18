@@ -6,12 +6,16 @@ export function PreviewTypography() {
   return (
     <div className="preview-section">
       {/* Hero area */}
+      <div style={{ marginBottom: '10px' }}>
+        <span className="preview-badge preview-badge-accent">✨ New Feature</span>
+      </div>
       <div className="preview-h1" style={{ marginBottom: '12px' }}>
         Build something people love
       </div>
       <p className="preview-body" style={{ marginBottom: '20px', lineHeight: '1.7', maxWidth: '520px' }}>
         Design systems that scale. Ship faster with tokens that keep your team aligned
-        from prototype to production.
+        from prototype to production.{' '}
+        <span className="preview-link-accent">See how it works →</span>
       </p>
       <div style={{ display: 'flex', gap: '12px', marginBottom: '32px' }}>
         <button className="preview-btn preview-btn-primary">

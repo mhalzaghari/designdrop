@@ -57,24 +57,24 @@ export function PreviewFrame({ step, colorFocus }: PreviewFrameProps) {
 
   return (
     <div ref={containerRef} className="preview-container" data-active-step={step} data-color-focus={colorFocus}>
-      <div className="preview-highlight-group" data-highlight="vibe,fonts,typography,c-brand,borders,spacing" data-step-anchor="4" data-color-anchor="brand">
+      <div className="preview-highlight-group" data-highlight="vibe,fonts,typography,c-brand,c-neutral,borders,spacing" data-step-anchor="4" data-color-anchor="brand">
         <PreviewNavigation />
       </div>
       <div className="preview-highlight-group" data-highlight="vibe,fonts,typography,c-brand,c-neutral,spacing" data-step-anchor="2" data-color-anchor="neutrals">
         <PreviewTypography />
       </div>
       <hr className="preview-divider" />
-      <div className="preview-highlight-group" data-highlight="vibe,c-semantic,borders,shadows,spacing" data-step-anchor="7" data-color-anchor="semantic">
+      <div className="preview-highlight-group" data-highlight="vibe,c-brand,c-neutral,c-semantic,borders,shadows,spacing" data-step-anchor="7" data-color-anchor="semantic">
         <PreviewCards />
       </div>
       <div className="preview-highlight-group" data-highlight="vibe,c-neutral,c-semantic,borders,spacing" data-step-anchor="6">
         <PreviewTable />
       </div>
-      <div className="preview-highlight-group" data-highlight="vibe,c-brand,c-semantic,borders,shadows,spacing">
+      <div className="preview-highlight-group" data-highlight="vibe,c-brand,c-neutral,c-semantic,borders,shadows,spacing">
         <PreviewButtons />
       </div>
       <hr className="preview-divider" />
-      <div className="preview-highlight-group" data-highlight="vibe,c-neutral,borders,spacing">
+      <div className="preview-highlight-group" data-highlight="vibe,c-brand,c-neutral,borders,spacing">
         <PreviewForms />
       </div>
     </div>

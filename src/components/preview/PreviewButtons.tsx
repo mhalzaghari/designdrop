@@ -19,6 +19,7 @@ export function PreviewButtons() {
       </div>
 
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '18px' }}>
+        <span className="preview-badge preview-badge-accent">Featured</span>
         <span className="preview-badge preview-badge-success">Active</span>
         <span className="preview-badge preview-badge-warning">Pending</span>
         <span className="preview-badge preview-badge-error">Failed</span>

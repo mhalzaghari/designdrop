@@ -25,7 +25,7 @@ const colorSubSteps: { title: string; subtitle: string; focus: ColorFocus; items
     ],
   },
   {
-    title: 'Neutral tones',
+    title: 'Backgrounds & text',
     subtitle: 'The backbone — backgrounds, text, and borders',
     focus: 'neutrals',
     items: [
